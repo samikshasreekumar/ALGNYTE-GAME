@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ALGNYTE – Tempered for Excellence</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: radial-gradient(circle, #0d0d0d, #000);
+        color: #ff6a00;
+        text-align: center;
+    }
+    h1 {
+        margin: 10px;
+        letter-spacing: 2px;
+    }
+    button {
+        padding: 10px 20px;
+        background: #ff4500;
+        border: none;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        margin: 5px;
+    }
+    button:hover {
+        background: #ff6a00;
+    }
+    canvas {
+        background: linear-gradient(#111, #000);
+        display: block;
+        margin: 10px auto;
+        border: 2px solid #ff4500;
+    }
+    #quiz {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🔥 ALGNYTE – TEMPERED FOR EXCELLENCE 🔥</h1>
+
+<div id="home">
+    <p>Select a game</p>
+    <button onclick="startFlappy()">Flappy Algnyte</button>
+    <button onclick="startRunner()">Forge Runner</button>
+    <button onclick="startQuiz()">Tempering Trial</button>
+    <button onclick="phoenixDodge()">Phoenix Dodge</button>
+<button onclick="heatBalance()">Heat Balance</button>
+<button onclick="forgeClick()">Forge Click</button>
+<button onclick="ignitionTimer()">Ignition Timer</button>
+<button onclick="shieldReflex()">Shield Reflex</button>
+<button onclick="enduranceHold()">Endurance Hold</button>
+<button onclick="excellencePath()">Excellence Path</button>
+<button onclick="startColorSwitch()">Algnyte Color Switch</button>
+<button onclick="startTruthOrTemper()">Truth or Temper</button>
+<button onclick="byteJumper()">Byte Jumper</button>
+<button onclick="codeRunner()">Code Runner</button>
+<button onclick="pixelHacker()">Pixel Hacker</button>
+<button onclick="serverSlide()">Server Slide</button>
+<button onclick="cryptoDash()">Crypto Dash</button>
+<button onclick="debugQuest()">Debug Quest</button>
+<button onclick="neonCircuit()">Neon Circuit</button>
+<button onclick="dataSpike()">Data Spike</button>
+<button onclick="firewallEscape()">Firewall Escape</button>
+<button onclick="ramRush()">RAM Rush</button>
+<button onclick="startSolitaire()">Solitaire</button>
+<button onclick="startUno()">UNO</button>
+<button onclick="startPoker()">Poker</button>
+<button onclick="startMemoryForge()">Memory Forge</button>
+<button onclick="startPressureGauge()">Pressure Gauge</button>
+<button onclick="startDelayedInput()">Delayed Input</button>
+<button onclick="startFalsePattern()">False Pattern</button>
+
+
+</div>
+
+<canvas id="gameCanvas" width="400" height="500"></canvas>
+
+<div id="quiz">
+    <h2>🔥 Tempering Trial 🔥</h2>
+    <p id="question"></p>
+    <button onclick="answer(true)">True</button>
+    <button onclick="answer(false)">False</button>
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+// LOAD LOGO
+const logo = new Image();
+logo.src = "logo.png";
+
+let gameInterval;
+
+// ---------------- FLAPPY ALGNYTE ----------------
+let birdY, velocity, gravity, pipes, score;
+
+function startFlappy() {
+    reset();
+    birdY = 200;
+    velocity = 0;
+    gravity = 0.6;
+    pipes = [];
+    score = 0;
+
+    gameInterval = setInterval(updateFlappy, 20);
+}
+
+function updateFlappy() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    velocity += gravity;
+    birdY += velocity;
+
+    // Draw ALGNYTE logo
+    ctx.drawImage(logo, 60, birdY - 20, 40, 40);
+
+    // Fire pillars
+    if (Math.random() < 0.02) {
+        let gap = 140;
+        let top = Math.random() * 200 + 20;
+        pipes.push({ x: 400, top: top, bottom: top + gap });
+    }
+
+    pipes.forEach(p => {
+        p.x -= 2;
+        ctx.fillStyle = "#ff3300";
+        ctx.fillRect(p.x, 0, 40, p.top);
+        ctx.fillRect(p.x, p.bottom, 40, 500);
+
+        if (p.x === 80) score++;
+
+        if (
+            80 > p.x && 80 < p.x + 40 &&
+            (birdY < p.top || birdY > p.bottom)
+        ) {
+            gameOver("🔥 TEMPERING FAILED 🔥");
+        }
+    });
+
+    if (birdY > 500 || birdY < 0) {
+        gameOver("🔥 TEMPERING FAILED 🔥");
+    }
+
+    ctx.fillStyle = "#ff6a00";
+    ctx.fillText("Heat Level: " + score, 10, 20);
+}
+
+document.addEventListener("keydown", () => velocity = -8);
+
+// ---------------- FORGE RUNNER ----------------
+let runnerX, obstacles;
+
+function startRunner() {
+    reset();
+    runnerX = 50;
+    obstacles = [];
+    gameInterval = setInterval(updateRunner, 20);
+}
+
+function updateRunner() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.drawImage(logo, runnerX, 420, 30, 30);
+
+    if (Math.random() < 0.03) obstacles.push({ x: 400 });
+
+    obstacles.forEach(o => {
+        o.x -= 4;
+        ctx.fillStyle = "red";
+        ctx.fillRect(o.x, 440, 20, 20);
+
+        if (o.x < runnerX + 30 && o.x + 20 > runnerX) {
+            gameOver("🔥 FORGING FAILED 🔥");
+        }
+    });
+
+    ctx.fillText("Endurance Trial", 10, 20);
+}
+
+// ---------------- QUIZ ----------------
+let quizIndex = 0;
+const questions = [
+    { q: "Excellence is forged under pressure.", a: true },
+    { q: "Failure means stop trying.", a: false },
+    { q: "Consistency beats talent.", a: true }
+];
+
+function startQuiz() {
+    reset();
+    document.getElementById("quiz").style.display = "block";
+    quizIndex = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    if (quizIndex >= questions.length) {
+        document.getElementById("question").innerText =
+            "🔥 TRIAL COMPLETE – FORGED TO EXCELLENCE 🔥";
+        return;
+    }
+    document.getElementById("question").innerText = questions[quizIndex].q;
+}
+
+function answer(val) {
+    if (questions[quizIndex].a === val) {
+        quizIndex++;
+        showQuestion();
+    } else {
+        document.getElementById("question").innerText =
+            "🔥 TEMPERING FAILED 🔥";
+    }
+}
+
+// ---------------- COMMON ----------------
+function gameOver(msg) {
+    clearInterval(gameInterval);
+    ctx.fillStyle = "#ff6a00";
+    ctx.fillText(msg, 110, 250);
+}
+
+function reset() {
+    clearInterval(gameInterval);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    document.getElementById("quiz").style.display = "none";
+}
+// ---------- PHOENIX DODGE ----------
+function phoenixDodge() {
+    reset();
+    let x = 180;
+    let fires = [];
+    let score = 0;
+
+    document.onkeydown = e => {
+        if (e.key === "ArrowLeft") x -= 20;
+        if (e.key === "ArrowRight") x += 20;
+    };
+
+    gameInterval = setInterval(() => {
+        ctx.clearRect(0,0,400,500);
+        ctx.drawImage(logo, x, 450, 30, 30);
+
+        if (Math.random() < 0.05)
+            fires.push({x: Math.random()*380, y: 0});
+
+        fires.forEach(f => {
+            f.y += 5;
+            ctx.fillStyle = "red";
+            ctx.fillRect(f.x, f.y, 10, 10);
+            if (f.y > 450 && Math.abs(f.x-x)<20)
+                gameOver("🔥 DODGE FAILED 🔥");
+        });
+
+        score++;
+        ctx.fillText("Score: "+score,10,20);
+    },20);
+}
+
+// ---------- HEAT BALANCE ----------
+function heatBalance() {
+    reset();
+    let x = 180;
+    let platX = 100, dir = 2;
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        platX += dir;
+        if (platX<0 || platX>300) dir *= -1;
+
+        ctx.fillStyle="orange";
+        ctx.fillRect(platX,300,100,10);
+        ctx.drawImage(logo,x,270,30,30);
+
+        if (x < platX || x > platX+70)
+            gameOver("🔥 BALANCE LOST 🔥");
+    },30);
+}
+
+// ---------- FORGE CLICK ----------
+function forgeClick() {
+    reset();
+    let score=0;
+    canvas.onclick = ()=>{
+        score++;
+        ctx.clearRect(0,0,400,500);
+        ctx.drawImage(logo,Math.random()*350,Math.random()*350,30,30);
+        ctx.fillText("Score:"+score,10,20);
+    };
+    ctx.drawImage(logo,180,200,30,30);
+}
+
+// ---------- IGNITION TIMER ----------
+function ignitionTimer() {
+    reset();
+    let bar=0,dir=4;
+    document.onkeydown=()=>{
+        if(bar>150 && bar<250)
+            gameOver("🔥 PERFECT IGNITION 🔥");
+        else
+            gameOver("❌ TOO EARLY / LATE ❌");
+    };
+    gameInterval=setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        bar+=dir;
+        if(bar>400||bar<0) dir*=-1;
+        ctx.fillStyle="red";
+        ctx.fillRect(bar,250,40,10);
+    },30);
+}
+
+// ---------- SHIELD REFLEX ----------
+function shieldReflex() {
+    reset();
+    let shield=180;
+    document.onmousemove=e=>shield=e.offsetX;
+
+    gameInterval=setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillRect(shield,450,60,10);
+        ctx.fillRect(Math.random()*380,0,10,10);
+    },50);
+}
+
+// ---------- ENDURANCE HOLD ----------
+function enduranceHold() {
+    reset();
+    let time=0;
+    document.onkeydown=()=>gameInterval=setInterval(()=>time++,100);
+    document.onkeyup=()=>gameOver("🔥 ENDURANCE: "+time+" 🔥");
+}
+
+// ---------- EXCELLENCE PATH ----------
+function excellencePath() {
+    reset();
+    ctx.fillText("Left = Comfort | Right = Challenge",60,200);
+    document.onkeydown=e=>{
+        if(e.key==="ArrowRight")
+            gameOver("🔥 EXCELLENCE CHOSEN 🔥");
+        else
+            gameOver("❌ COMFORT FAIL ❌");
+    };
+}
+// -------- ALGNYTE COLOR SWITCH (FIXED) --------
+let csY, csVelocity, csColor, csObstacleY, csRotation;
+
+const csColors = ["red", "orange", "yellow", "blue"];
+
+function startColorSwitch() {
+    reset();
+    csY = 380;
+    csVelocity = 0;
+    csColor = randomColor();
+    csObstacleY = 200;
+    csRotation = 0;
+
+    document.onkeydown = () => csVelocity = -9;
+
+    gameInterval = setInterval(updateColorSwitch, 20);
+}
+
+function updateColorSwitch() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Gravity
+    csVelocity += 0.6;
+    csY += csVelocity;
+
+    // Draw logo
+    ctx.drawImage(logo, 180, csY, 40, 40);
+
+    // Draw rotating color ring
+    drawColorRing(200, csObstacleY, 65, csRotation);
+    csRotation += 0.03;
+
+    // Collision zone
+    if (csY < csObstacleY + 65 && csY + 40 > csObstacleY - 65) {
+        const arcIndex = getArcIndex(csRotation);
+        if (csColors[arcIndex] !== csColor) {
+            gameOver("🔥 TEMPERING FAILED 🔥");
+        } else {
+            // Passed successfully
+            csObstacleY -= 220;
+            csColor = randomColor();
+        }
+    }
+
+    // Player color indicator
+    ctx.fillStyle = csColor;
+    ctx.fillRect(10, 20, 25, 25);
+
+    if (csY > canvas.height) gameOver("🔥 FALLEN 🔥");
+}
+
+function drawColorRing(x, y, r, rotation) {
+    const arcSize = Math.PI / 2;
+    csColors.forEach((color, i) => {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 12;
+        ctx.arc(
+            x,
+            y,
+            r,
+            i * arcSize + rotation,
+            (i + 1) * arcSize + rotation
+        );
+        ctx.stroke();
+    });
+}
+
+function getArcIndex(rotation) {
+    let angle = (rotation % (2 * Math.PI)) / (Math.PI / 2);
+    return Math.floor((4 - angle) % 4);
+}
+
+function randomColor() {
+    return csColors[Math.floor(Math.random() * csColors.length)];
+}
+
+// -------- TRUTH OR TEMPER (ALGNYTE EDITION) --------
+const truthExercises = [
+    "Do 20 push-ups",
+    "Hold plank for 60 seconds",
+    "Do 30 squats",
+    "Wall sit for 1 minute",
+    "Do 15 burpees",
+    "Jumping jacks for 1 minute",
+    "Hold a squat for 45 seconds"
+];
+
+const dareChallenges = [
+    "Give a 30-second motivational speech",
+    "Explain ALGNYTE's tagline with confidence",
+    "Act like a leader entering a room",
+    "Introduce yourself like a CEO",
+    "Convince the judge to smile 😄",
+    "Say one strength you are proud of",
+    "Lead a 5-second power pose"
+];
+
+function startTruthOrTemper() {
+    reset();
+    ctx.clearRect(0,0,400,500);
+
+    ctx.fillStyle = "#ff6a00";
+    ctx.font = "18px Arial";
+    ctx.fillText("🔥 TRUTH OR TEMPER 🔥", 90, 100);
+    ctx.fillText("Press T for TRUTH", 110, 180);
+    ctx.fillText("Press D for DARE", 120, 220);
+
+    ctx.drawImage(logo, 170, 260, 60, 60);
+
+    document.onkeydown = (e) => {
+        if (e.key.toLowerCase() === "t") showTruth();
+        if (e.key.toLowerCase() === "d") showDare();
+    };
+}
+
+function showTruth() {
+    reset();
+    const task = truthExercises[Math.floor(Math.random() * truthExercises.length)];
+    displayChallenge("🔥 TRUTH (PHYSICAL) 🔥", task);
+}
+
+function showDare() {
+    reset();
+    const task = dareChallenges[Math.floor(Math.random() * dareChallenges.length)];
+    displayChallenge("🔥 DARE (MENTAL) 🔥", task);
+}
+
+function displayChallenge(title, task) {
+    ctx.clearRect(0,0,400,500);
+    ctx.fillStyle = "#ff6a00";
+    ctx.font = "18px Arial";
+
+    ctx.fillText(title, 90, 120);
+    wrapText(task, 40, 200, 320, 24);
+
+    ctx.drawImage(logo, 160, 300, 80, 80);
+}
+
+// Text wrapping helper
+function wrapText(text, x, y, maxWidth, lineHeight) {
+    let words = text.split(" ");
+    let line = "";
+
+    for (let i = 0; i < words.length; i++) {
+        let testLine = line + words[i] + " ";
+        let metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+            ctx.fillText(line, x, y);
+            line = words[i] + " ";
+            y += lineHeight;
+        } else {
+            line = testLine;
+        }
+    }
+    ctx.fillText(line, x, y);
+}
+// ---------------- BYTE JUMPER ----------------
+function byteJumper() {
+    reset();
+    let y = 200, velocity = 0;
+    const gravity = 0.5, jumpForce = -10;
+
+    ctx.fillStyle="#0f9"; ctx.font="20px Arial";
+    ctx.fillText("🚀 BYTE JUMPER 🚀", 120, 100);
+    ctx.fillText("Press SPACE to jump", 110, 140);
+
+    document.onkeydown = (e)=>{ if(e.code==="Space") velocity=jumpForce; }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        velocity += gravity;
+        y += velocity;
+
+        if(y+40>500) { y=460; velocity=0; }
+        if(y<0) { y=0; velocity=0; }
+
+        ctx.fillStyle="#0f9"; ctx.fillRect(180,y,40,40);
+    },20);
+}
+
+// ---------------- CODE RUNNER ----------------
+function codeRunner() {
+    reset();
+    let x=50, obstacles=[];
+    ctx.fillStyle="#0af"; ctx.font="20px Arial";
+    ctx.fillText("💻 CODE RUNNER 💻", 120, 100);
+    ctx.fillText("Press SPACE to jump bugs", 90, 140);
+
+    document.onkeydown = (e)=>{ if(e.code==="Space") obstacles.push({y:0}); }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#0af"; ctx.fillRect(x,400,30,30);
+
+        obstacles.forEach((o,i)=>{
+            o.y += 5;
+            ctx.fillStyle="red"; ctx.fillRect(200,o.y,20,20);
+            if(o.y>500) obstacles.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- PIXEL HACKER ----------------
+function pixelHacker() {
+    reset();
+    let px=180, py=400;
+    ctx.fillStyle="#ff0"; ctx.font="20px Arial";
+    ctx.fillText("🖥️ PIXEL HACKER 🖥️", 100, 100);
+    ctx.fillText("Use LEFT/RIGHT to dodge virus", 60, 140);
+
+    document.onkeydown = (e)=>{
+        if(e.key==="ArrowLeft") px-=20;
+        if(e.key==="ArrowRight") px+=20;
+    };
+
+    let virus=[];
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#ff0"; ctx.fillRect(px,py,30,30);
+
+        if(Math.random()<0.05) virus.push({x:Math.random()*370, y:0});
+        virus.forEach((v,i)=>{
+            v.y+=5; ctx.fillStyle="red"; ctx.fillRect(v.x,v.y,20,20);
+            if(v.y>py && Math.abs(v.x-px)<20) gameOver("🔥 HACK FAILED 🔥");
+            if(v.y>500) virus.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- SERVER SLIDE ----------------
+function serverSlide() {
+    reset();
+    let platX=50, dir=2, px=180;
+    ctx.fillStyle="#0ff"; ctx.font="20px Arial";
+    ctx.fillText("🖥️ SERVER SLIDE 🖥️", 100, 100);
+    ctx.fillText("Balance on moving platform", 70, 140);
+
+    document.onkeydown = (e)=>{ if(e.key==="ArrowLeft") px-=15; if(e.key==="ArrowRight") px+=15; }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        platX += dir; if(platX<0||platX>300) dir*=-1;
+
+        ctx.fillStyle="orange"; ctx.fillRect(platX,300,100,10);
+        ctx.fillStyle="#0ff"; ctx.fillRect(px,270,30,30);
+
+        if(px<platX||px>platX+70) gameOver("🔥 BALANCE LOST 🔥");
+    },20);
+}
+
+// ---------------- CRYPTO DASH ----------------
+function cryptoDash() {
+    reset();
+    let px=180, coins=[];
+    ctx.fillStyle="#ff0"; ctx.font="20px Arial";
+    ctx.fillText("💰 CRYPTO DASH 💰", 120, 100);
+    ctx.fillText("Collect coins with SPACE", 100, 140);
+
+    document.onkeydown = (e)=>{ if(e.code==="Space") px-=20; }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#ff0"; ctx.fillRect(px,400,30,30);
+
+        if(Math.random()<0.05) coins.push({x:Math.random()*370, y:0});
+        coins.forEach((c,i)=>{
+            c.y+=5; ctx.fillStyle="gold"; ctx.fillRect(c.x,c.y,20,20);
+            if(c.y>500) coins.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- DEBUG QUEST ----------------
+function debugQuest() {
+    reset();
+    ctx.fillStyle="#0f0"; ctx.font="20px Arial";
+    ctx.fillText("🐞 DEBUG QUEST 🐞", 120, 100);
+    ctx.fillText("Press SPACE to remove bugs", 80, 140);
+
+    let bugs=[];
+    document.onkeydown = (e)=>{ if(e.code==="Space") bugs.push({y:0}); }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        if(Math.random()<0.05) bugs.push({y:0});
+        bugs.forEach((b,i)=>{
+            b.y+=5; ctx.fillStyle="red"; ctx.fillRect(200,b.y,20,20);
+            if(b.y>500) bugs.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- NEON CIRCUIT ----------------
+function neonCircuit() {
+    reset();
+    let px=180, py=400;
+    ctx.fillStyle="#0ff"; ctx.font="20px Arial";
+    ctx.fillText("⚡ NEON CIRCUIT ⚡", 120, 100);
+    ctx.fillText("Move LEFT/RIGHT to dodge", 80, 140);
+
+    document.onkeydown = (e)=>{ if(e.key==="ArrowLeft") px-=20; if(e.key==="ArrowRight") px+=20; }
+
+    let obstacles=[];
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#0ff"; ctx.fillRect(px,py,30,30);
+
+        if(Math.random()<0.05) obstacles.push({x:Math.random()*370, y:0});
+        obstacles.forEach((o,i)=>{
+            o.y+=5; ctx.fillStyle="magenta"; ctx.fillRect(o.x,o.y,20,20);
+            if(o.y>py && Math.abs(o.x-px)<20) gameOver("🔥 CIRCUIT FAILED 🔥");
+            if(o.y>500) obstacles.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- DATA SPIKE ----------------
+function dataSpike() {
+    reset();
+    let px=180;
+    ctx.fillStyle="#ff0"; ctx.font="20px Arial";
+    ctx.fillText("📊 DATA SPIKE 📊", 120, 100);
+    ctx.fillText("Jump over spikes with SPACE", 80, 140);
+
+    let spikes=[];
+    document.onkeydown=(e)=>{ if(e.code==="Space") spikes.push({y:400}); }
+
+    gameInterval=setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#ff0"; ctx.fillRect(px,400,30,30);
+        if(Math.random()<0.05) spikes.push({x:Math.random()*370, y:0});
+        spikes.forEach((s,i)=>{
+            s.y+=5; ctx.fillStyle="red"; ctx.fillRect(s.x,s.y,20,20);
+            if(s.y>500) spikes.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- FIREWALL ESCAPE ----------------
+function firewallEscape() {
+    reset();
+    let px=180, py=400;
+    ctx.fillStyle="#f00"; ctx.font="20px Arial";
+    ctx.fillText("🔥 FIREWALL ESCAPE 🔥", 80, 100);
+    ctx.fillText("Use LEFT/RIGHT to dodge firewalls", 50, 140);
+
+    document.onkeydown = (e)=>{ if(e.key==="ArrowLeft") px-=20; if(e.key==="ArrowRight") px+=20; }
+
+    let firewalls=[];
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#f00"; ctx.fillRect(px,py,30,30);
+        if(Math.random()<0.05) firewalls.push({x:Math.random()*370, y:0});
+        firewalls.forEach((f,i)=>{
+            f.y+=5; ctx.fillStyle="orange"; ctx.fillRect(f.x,f.y,20,20);
+            if(f.y>py && Math.abs(f.x-px)<20) gameOver("🔥 ESCAPE FAILED 🔥");
+            if(f.y>500) firewalls.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- RAM RUSH ----------------
+function ramRush() {
+    reset();
+    let px=180;
+    ctx.fillStyle="#0f0"; ctx.font="20px Arial";
+    ctx.fillText("💾 RAM RUSH 💾", 120, 100);
+    ctx.fillText("Catch RAM blocks with SPACE", 80, 140);
+
+    let blocks=[];
+    document.onkeydown=(e)=>{ if(e.code==="Space") blocks.push({y:400}); }
+
+    gameInterval=setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#0f0"; ctx.fillRect(px,400,30,30);
+        if(Math.random()<0.05) blocks.push({x:Math.random()*370, y:0});
+        blocks.forEach((b,i)=>{
+            b.y+=5; ctx.fillStyle="blue"; ctx.fillRect(b.x,b.y,20,20);
+            if(b.y>500) blocks.splice(i,1);
+        });
+    },20);
+}
+
+// ---------------- SOLITAIRE ----------------
+function startSolitaire() {
+    reset();
+    ctx.fillStyle="#0ff"; ctx.font="20px Arial";
+    ctx.fillText("🃏 SOLITAIRE 🃏", 120, 100);
+    ctx.fillText("Click cards to move (placeholder)", 50, 140);
+
+    // Placeholder for card deck
+    let cards = [];
+    for(let i=1;i<=7;i++){
+        cards.push({x:50*i, y:200, value:i});
+    }
+
+    canvas.onclick = (e) => {
+        const mx = e.offsetX;
+        const my = e.offsetY;
+        cards.forEach(c=>{
+            if(mx>c.x && mx<c.x+50 && my>c.y && my<c.y+70){
+                c.y -= 20; // Move card up when clicked
+            }
+        });
+    }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#0ff";
+        ctx.fillText("🃏 SOLITAIRE 🃏", 120, 100);
+
+        // Draw cards
+        cards.forEach(c=>{
+            ctx.fillStyle="#fff";
+            ctx.fillRect(c.x,c.y,50,70);
+            ctx.fillStyle="#000";
+            ctx.fillText(c.value, c.x+20, c.y+40);
+        });
+    },30);
+}
+
+// ---------------- UNO ----------------
+function startUno() {
+    reset();
+    ctx.fillStyle="#f0f"; ctx.font="20px Arial";
+    ctx.fillText("🎴 UNO 🎴", 150, 100);
+    ctx.fillText("Click to play a card (placeholder)", 40, 140);
+
+    let hand = ["Red 1","Blue 2","Green 3","Yellow 4"];
+    canvas.onclick = ()=>{
+        hand.pop(); // Play a card
+    }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#f0f";
+        ctx.fillText("🎴 UNO 🎴", 150, 100);
+
+        // Draw hand
+        hand.forEach((c,i)=>{
+            ctx.fillStyle=c.includes("Red")?"#f00":c.includes("Blue")?"#00f":c.includes("Green")?"#0f0":"#ff0";
+            ctx.fillRect(50*i+50,400,40,60);
+            ctx.fillStyle="#000";
+            ctx.fillText(c.split(" ")[1],50*i+60,430);
+        });
+        if(hand.length===0) gameOver("🎉 UNO HAND EMPTY 🎉");
+    },30);
+}
+
+// ---------------- POKER ----------------
+function startPoker() {
+    reset();
+    ctx.fillStyle="#ff0"; ctx.font="20px Arial";
+    ctx.fillText("♠️ POKER ♠️", 150, 100);
+    ctx.fillText("Click to draw a card (placeholder)", 40, 140);
+
+    let deck = ["A♠","2♠","3♠","K♠","Q♠"];
+    let hand = [];
+
+    canvas.onclick = ()=>{
+        if(deck.length>0) hand.push(deck.pop());
+    }
+
+    gameInterval = setInterval(()=>{
+        ctx.clearRect(0,0,400,500);
+        ctx.fillStyle="#ff0"; ctx.fillText("♠️ POKER ♠️", 150, 100);
+
+        // Draw hand
+        hand.forEach((c,i)=>{
+            ctx.fillStyle="#fff";
+            ctx.fillRect(50*i+50,400,50,70);
+            ctx.fillStyle="#000";
+            ctx.fillText(c,50*i+60,430);
+        });
+
+        if(deck.length===0 && hand.length>0) ctx.fillText("🎉 Deck Empty 🎉",100,50);
+    },30);
+}
+
+// ---------------- MEMORY FORGE ----------------
+let memSequence = [];
+let memInput = [];
+let memLevel = 0;
+let memShowing = false;
+
+const memButtons = [
+    {x:70,y:250,color:"#ff4500"},
+    {x:200,y:250,color:"#ffaa00"},
+    {x:70,y:350,color:"#00ccff"},
+    {x:200,y:350,color:"#00ff88"}
+];
+
+function startMemoryForge() {
+    reset();
+    memSequence = [];
+    memInput = [];
+    memLevel = 0;
+    nextMemoryRound();
+}
+
+function nextMemoryRound() {
+    memInput = [];
+    memSequence.push(Math.floor(Math.random()*4));
+    memLevel++;
+
+    ctx.clearRect(0,0,400,500);
+    ctx.fillStyle="#ff6a00";
+    ctx.font="20px Arial";
+    ctx.fillText("🧠 MEMORY FORGE", 100, 80);
+    ctx.fillText("Level: " + memLevel, 160, 110);
+    ctx.fillText("Memorize the sequence", 90, 150);
+
+    memShowing = true;
+    showSequence(0);
+}
+
+function showSequence(i) {
+    if (i >= memSequence.length) {
+        memShowing = false;
+        ctx.fillText("Your turn", 150, 190);
+        drawMemoryButtons();
+        canvas.onclick = memoryClick;
+        return;
+    }
+
+    drawMemoryButtons();
+    let b = memButtons[memSequence[i]];
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(b.x, b.y, 100, 80);
+
+    setTimeout(() => showSequence(i+1), 600);
+}
+
+function drawMemoryButtons() {
+    ctx.clearRect(0,200,400,350);
+    memButtons.forEach(b=>{
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x,b.y,100,80);
+    });
+}
+
+function memoryClick(e) {
+    if (memShowing) return;
+
+    let x=e.offsetX,y=e.offsetY;
+    memButtons.forEach((b,i)=>{
+        if(x>b.x&&x<b.x+100&&y>b.y&&y<b.y+80){
+            memInput.push(i);
+            flashButton(b);
+
+            if (memInput[memInput.length-1] !== memSequence[memInput.length-1]) {
+                gameOver("🔥 MEMORY FAILED 🔥");
+            }
+
+            if (memInput.length === memSequence.length) {
+                setTimeout(nextMemoryRound, 800);
+            }
+        }
+    });
+}
+
+function flashButton(b) {
+    ctx.fillStyle="#fff";
+    ctx.fillRect(b.x,b.y,100,80);
+    setTimeout(drawMemoryButtons,200);
+}
+// -------- PRESSURE GAUGE --------
+let pressure = 50;
+let pressureInterval;
+
+function startPressureGauge() {
+    reset();
+    pressure = 50;
+
+    ctx.fillStyle = "#ff6a00";
+    ctx.font = "20px Arial";
+    ctx.fillText("PRESSURE GAUGE", 120, 80);
+    ctx.fillText("↑ increases | ↓ decreases", 90, 120);
+    ctx.fillText("Keep it between 20 and 80", 80, 150);
+
+    pressureInterval = setInterval(updatePressure, 100);
+
+    document.onkeydown = (e) => {
+        if (e.key === "ArrowUp") pressure += 5;
+        if (e.key === "ArrowDown") pressure -= 5;
+    };
+}
+
+function updatePressure() {
+    pressure += Math.random() * 4 - 2;
+
+    ctx.clearRect(0,200,400,300);
+    ctx.strokeStyle="#fff";
+    ctx.strokeRect(100,250,200,20);
+
+    ctx.fillStyle = pressure > 80 || pressure < 20 ? "red" : "#00ff88";
+    ctx.fillRect(100,250,pressure*2,20);
+
+    if (pressure <= 0 || pressure >= 100) {
+        clearInterval(pressureInterval);
+        gameOver("PRESSURE FAILED");
+    }
+}
+// -------- DELAYED INPUT --------
+let boxX = 180;
+let pendingMoves = [];
+
+function startDelayedInput() {
+    reset();
+    boxX = 180;
+    pendingMoves = [];
+
+    ctx.fillStyle="#ff6a00";
+    ctx.font="20px Arial";
+    ctx.fillText("DELAYED INPUT", 130, 80);
+    ctx.fillText("Move reaches after delay!", 80, 120);
+
+    document.onkeydown = (e) => {
+        if (e.key === "ArrowLeft") pendingMoves.push(-30);
+        if (e.key === "ArrowRight") pendingMoves.push(30);
+    };
+
+    setInterval(gameLoopDelayed, 400);
+}
+
+function gameLoopDelayed() {
+    ctx.clearRect(0,200,400,300);
+
+    if (pendingMoves.length > 0) {
+        boxX += pendingMoves.shift();
+    }
+
+    boxX = Math.max(0, Math.min(360, boxX));
+
+    ctx.fillStyle="#00ccff";
+    ctx.fillRect(boxX,300,40,40);
+
+    if (boxX === 0 || boxX === 360) {
+        gameOver("HIT WALL");
+    }
+}
+// -------- FALSE PATTERN --------
+let patternStep = 0;
+let correctKey = "a";
+
+function startFalsePattern() {
+    reset();
+    patternStep = 0;
+    correctKey = "a";
+
+    ctx.fillStyle="#ff6a00";
+    ctx.font="20px Arial";
+    ctx.fillText("FALSE PATTERN", 120, 80);
+    ctx.fillText("Press correct key", 110, 120);
+
+    document.onkeydown = (e) => checkPattern(e.key);
+}
+
+function checkPattern(key) {
+    if (key === correctKey) {
+        patternStep++;
+
+        if (patternStep === 3) correctKey = "s";
+        if (patternStep === 6) correctKey = "d";
+
+        ctx.clearRect(0,200,400,200);
+        ctx.fillText("Correct!", 160, 250);
+        ctx.fillText("Next key?", 150, 280);
+    } else {
+        gameOver("PATTERN BROKE");
+    }
+}
+
+</script>
+
+</body>
+</html>
